@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JalRakshak India: Save Every Drop</title>
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#0d2b36;--mute:#4d6b74;--blue:#066b8f;--aqua:#bfe6e8;--sun:#f2a93b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08181f;--card:#10262f;--ink:#e3f3f5;--mute:#9dbac2;--blue:#4cc3e0;--aqua:#173f4a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--card);padding:10px 5%;display:flex;flex-wrap:wrap;gap:14px;z-index:2}nav a{color:var(--ink);text-decoration:none}nav b{margin-right:auto}
+section,header{padding:48px 5%;max-width:1100px;margin:auto;scroll-margin-top:60px}
+header{padding-top:80px}h1{font:700 clamp(2.4rem,7vw,4.5rem)/1.05 Georgia,serif;margin:0 0 16px}h2{font:700 2rem Georgia,serif;margin:0 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.box{background:var(--card);border-radius:14px;padding:20px}.big{font-size:2rem;font-weight:700;color:var(--blue)}
+.flow{border-left:4px solid var(--blue);padding-left:20px}
+button,.btn{background:var(--blue);color:var(--bg);border:0;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+input,select{width:100%;padding:10px;margin:4px 0 12px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:8px}
+details{background:var(--card);padding:14px 18px;border-radius:10px;margin-bottom:10px}
+#bars{display:flex;gap:6px;align-items:flex-end;height:180px;overflow-x:auto}#bars div{flex:1;min-width:34px;text-align:center;font-size:12px}#bars i{display:block;background:var(--blue);border-radius:4px 4px 0 0}
+footer{padding:30px 5%;text-align:center;color:var(--mute)}
+</style></head><body>
+<nav><b>💧 JalRakshak India</b><a href="#how">How It Works</a><a href="#effects">Effects</a><a href="#sources">Sources</a><a href="#calc">Calculator</a><a href="#live">Live Monitor</a><a href="#faq">FAQ</a></nav>
+<header><h1>Know your water. Save every drop.</h1><p>India has about 18% of the world’s people but only about 4% of its freshwater. Learn how water gets polluted, check your daily use and see how much rain your roof can collect.</p><a class="btn" href="#live">Check rain in your city</a></header>
+
+<section id="how"><h2>How water pollution happens</h2><div class="flow">
+<p><b>1. Waste is produced</b> by homes, factories and farms.</p><p><b>2. It enters water</b> through drains, runoff and dumping.</p><p><b>3. It spreads</b> into rivers, lakes and groundwater.</p><p><b>4. People and animals use it</b> and fall ill.</p><p><b>5. We act:</b> treat sewage, reduce chemicals and protect water bodies.</p></div></section>
+
+<section id="effects"><h2>Effects</h2><div class="grid">
+<div class="box"><h3>🤒 Health</h3>Cholera, typhoid, diarrhoea and hepatitis A spread through dirty water.</div>
+<div class="box"><h3>🐟 Aquatic life</h3>Excess nutrients grow algae, which lowers oxygen and kills fish.</div>
+<div class="box"><h3>🌾 Farming</h3>Polluted or salty water damages soil and crops.</div>
+<div class="box"><h3>💸 Economy</h3>Treatment, medical bills and lost work cost money.</div></div></section>
+
+<section id="sources"><h2>Major sources</h2>
+<details open><summary><b>Domestic sewage</b></summary>Untreated toilet and kitchen water. Solution: sewage treatment plants and reuse.</details>
+<details><summary><b>Industry</b></summary>Chemicals and heavy metals. Solution: effluent treatment plants and monitoring.</details>
+<details><summary><b>Agriculture</b></summary>Fertiliser and pesticide runoff. Solution: organic farming and drip irrigation.</details>
+<details><summary><b>Solid waste and plastic</b></summary>Garbage thrown into water. Solution: segregation, recycling and clean-up drives.</details></section>
+
+<section id="calc"><h2>Daily water use calculator</h2><div class="grid"><div class="box">
+<label>Bucket baths a day<input type="number" id="bk" value="2" min="0"></label>
+<label>Shower minutes a day<input type="number" id="sh" value="0" min="0"></label>
+<label>Toilet flushes a day<input type="number" id="fl" value="5" min="0"></label>
+<label>Tap left running, minutes a day<input type="number" id="tp" value="5" min="0"></label></div>
+<div class="box" aria-live="polite"><div class="big" id="use"></div><p id="msg"></p><small>Estimates: bucket 18 L, shower 9 L/min, flush 6 L, tap 6 L/min. Covers only these four uses.</small></div></div></section>
+
+<section id="live"><h2>Live rain and harvesting monitor</h2><div class="box">
+<label>City<input id="city" value="Delhi"></label><label>Roof area (m²)<input type="number" id="area" value="100" min="1"></label><button id="go">Show rainfall</button>
+<p id="stat" aria-live="polite"></p><div id="bars"></div></div></section>
+
+<section><h2>Safe drinking water limits (BIS IS 10500)</h2><div class="grid">
+<div class="box"><div class="big">6.5–8.5</div>pH</div><div class="box"><div class="big">500 mg/L</div>Total dissolved solids</div><div class="box"><div class="big">45 mg/L</div>Nitrate</div><div class="box"><div class="big">1 mg/L</div>Fluoride</div></div></section>
+
+<section><h2>Government programmes</h2><div class="grid">
+<div class="box"><b>Jal Jeevan Mission (2019)</b><br>Tap water for rural homes.</div><div class="box"><b>Namami Gange (2014)</b><br>Cleaning and protecting the Ganga.</div><div class="box"><b>Jal Shakti Abhiyan (2019)</b><br>Water conservation and rainwater harvesting.</div><div class="box"><b>Water Act (1974)</b><br>Law to prevent and control water pollution.</div></div></section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>What is groundwater?</summary>Water stored under the ground in soil and rock. We draw it through wells and borewells.</details>
+<details><summary>Does boiling make water safe?</summary>It kills most germs, but does not remove arsenic, fluoride or nitrate.</details>
+<details><summary>What can students do?</summary>Close taps, report leaks, use a bucket, avoid littering near water and reuse RO waste water for mopping.</details></section>
+<footer>JalRakshak India, an EVS project. Live data: Open-Meteo.</footer>
+<script>
+const $=id=>document.getElementById(id),v=id=>Math.max(0,+$(id).value||0);
+function calc(){const t=v('bk')*18+v('sh')*9+v('fl')*6+v('tp')*6;$('use').textContent=Math.round(t)+' litres a day';$('msg').textContent=t>135?'This is above 135 L, the usual urban supply norm per person. Try shorter showers and close the tap.':'This is within 135 L, the usual urban supply norm per person for all uses.'}
+['bk','sh','fl','tp'].forEach(i=>$(i).oninput=calc);calc();
+async function rain(){const s=$('stat');s.textContent='Loading…';$('bars').innerHTML='';
+try{const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent($('city').value.trim()))).json();
+if(!g.results){s.textContent='City not found. Check the spelling.';return}
+const c=g.results[0],r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.latitude}&longitude=${c.longitude}&daily=precipitation_sum&past_days=7&forecast_days=7&timezone=auto`);
+if(!r.ok)throw 0;const d=(await r.json()).daily,a=d.precipitation_sum.map(x=>x||0),m=Math.max(1,...a),tot=a.reduce((x,y)=>x+y,0);
+s.textContent=`${c.name}, ${c.country}: ${tot.toFixed(1)} mm rain over 14 days (past 7 + next 7). Your roof could collect about ${Math.round(tot*v('area')*0.8).toLocaleString('en-IN')} litres.`;
+a.forEach((x,i)=>{const e=document.createElement('div');e.innerHTML=`${x.toFixed(1)}<i style="height:${x/m*120}px"></i>${d.time[i].slice(8)}/${d.time[i].slice(5,7)}`;if(i>=7)e.style.opacity=.55;$('bars').append(e)})}
+catch(e){s.textContent='Could not load data. Check your internet and try again.'}}
+$('go').onclick=rain;$('city').onkeydown=e=>{if(e.key==='Enter')rain()};rain();
+</script></body></html>
